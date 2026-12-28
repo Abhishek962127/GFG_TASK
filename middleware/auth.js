@@ -7,8 +7,10 @@ export default function authentication(req, res, next) {
     const validAuth = authHeader && authHeader.split(" ")[1];
 
     if (validAuth === null) {
-      return res.status(403).json({ message:"Invalid input" });
-    }
+    return res.status(403).json({
+        message: "Invalid input"
+    });
+}
 
     jwt.verify(validAuth,process.env.ACCESS_TOKEN_SECRET,(error,data)=>{
         if(error) {
@@ -19,7 +21,6 @@ export default function authentication(req, res, next) {
         next();
     })
     
-
   } catch (err) {
     return res.status(401).json({ message: "Invalid or expired token" });
   }

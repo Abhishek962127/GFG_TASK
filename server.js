@@ -4,8 +4,9 @@ import jwt from "jsonwebtoken"
 import database from "./model/db.js";
 import bookRoutes from "./routes/routes.js"
 import mongoose from "mongoose";
+import "dotenv/config";
 
-const PORT = 8001 || process.env.PORT;
+const PORT =  process.env.PORT||8001;
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -47,7 +48,7 @@ app.post("/register", async (req, res) => {
         await Database.save();
 
         res.status(201).json({
-            datails: Database,
+            message: "Registration successful"
         });
 
     } catch (error) {
