@@ -5,8 +5,9 @@ import database from "./model/db.js";
 import bookRoutes from "./routes/routes.js"
 import mongoose from "mongoose";
 import "dotenv/config";
+import bcrypt from "bcrypt"
 
-const PORT =  process.env.PORT||8001;
+const PORT =  process.env.PORT|| 8001;
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -32,6 +33,7 @@ app.post("/register", async (req, res) => {
             });
         }
 
+
         const cleanEmail = email.trim().toLowerCase();
         const cleanName = name.trim();
 
@@ -43,7 +45,9 @@ app.post("/register", async (req, res) => {
             });
         }
 
-        const details = { id, name: cleanName, email: cleanEmail, phoneno, password };
+        const hashpassword=await bcrypt.hash(password,10);
+
+        const details = { id, name: cleanName, email: cleanEmail, phoneno, password:hashpassword};
         const Database = new database(details);
         await Database.save();
 
@@ -63,14 +67,17 @@ app.post("/login", async (req, res) => {
             return res.status(400).json({
                 message: "Invalid email or password"
             })
-        }
+            }
         const cleanEmail = email.trim().toLowerCase();
 
         const user = await database.findOne({email: cleanEmail });
-        if (!user || user.password!==password) {
+        const isMatch=await bcrypt.compare(password,user.password);
+
+
+        if (!isMatch) {
             return res.status(401).json({
 
-                message: "Invalid email or name ",
+                message: "Invalid email or password ",
             });
         }
         const data = {  email: cleanEmail};

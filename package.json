@@ -5,6 +5,7 @@
   "main": "server.js",
   "dependencies": {
     "accepts": "^2.0.0",
+    "bcrypt": "^6.0.0",
     "body-parser": "^2.4.0",
     "bson": "^7.4.0",
     "buffer-equal-constant-time": "^1.0.1",
